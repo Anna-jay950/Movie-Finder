@@ -22,18 +22,10 @@ function isMovie(value: unknown): value is Movie {
   );
 }
 
-function readWatchlist(): { movies: Movie[]; error: string | null } {
+function readWatchlist(): { movies: Movie[]; error: string | null; damaged: boolean } {
+  let stored: string | null;
   try {
-    const stored = window.localStorage.getItem(WATCHLIST_KEY);
-    if (!stored) return { movies: [], error: null };
-    const parsed: unknown = JSON.parse(stored);
-    if (!Array.isArray(parsed) || !parsed.every(isMovie)) {
-      return {
-        movies: [],
-        error: 'Your saved list could not be read. Reset the damaged local list to keep saving films.',
-      };
-    }
-    return { movies: parsed, error: null };
+    stored = window.localStorage.getItem(WATCHLIST_KEY);
   } catch (error) {
     return {
       movies: [],
@@ -41,8 +33,21 @@ function readWatchlist(): { movies: Movie[]; error: string | null } {
         error instanceof Error
           ? `Your saved list is unavailable: ${error.message}`
           : 'Your saved list is unavailable in this browser.',
+      damaged: false,
     };
   }
+  if (!stored) return { movies: [], error: null, damaged: false };
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    if (Array.isArray(parsed) && parsed.every(isMovie)) return { movies: parsed, error: null, damaged: false };
+  } catch {
+    // Text that is not JSON is damaged data, handled below.
+  }
+  return {
+    movies: [],
+    error: 'Your saved list could not be read. Reset the damaged local list to keep saving films.',
+    damaged: true,
+  };
 }
 
 function Icon({ name }: { name: 'search' | 'bookmark' | 'close' | 'arrow' | 'film' }) {
@@ -108,14 +113,19 @@ function getErrorMessage(error: unknown) {
 function App() {
   const [initialWatchlist] = useState(readWatchlist);
   const [view, setView] = useState<View>('popular');
-  const [catalog, setCatalog] = useState<Movie[]>(hasTmdbKey ? [] : demoMovies);
+  const [watchlistDamaged, setWatchlistDamaged] = useState(initialWatchlist.damaged);
+  const [popularMovies, setPopularMovies] = useState<Movie[]>(hasTmdbKey ? [] : demoMovies);
+  const [searchResults, setSearchResults] = useState<Movie[]>([]);
+  const [popularAttempt, setPopularAttempt] = useState(0);
   const [watchlist, setWatchlist] = useState<Movie[]>(initialWatchlist.movies);
   const [watchlistError, setWatchlistError] = useState<string | null>(initialWatchlist.error);
-  const [apiError, setApiError] = useState<string | null>(null);
+  const [popularError, setPopularError] = useState<string | null>(null);
+  const [searchApiError, setSearchApiError] = useState<string | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [activeQuery, setActiveQuery] = useState('');
-  const [loading, setLoading] = useState(hasTmdbKey);
+  const [popularLoading, setPopularLoading] = useState(hasTmdbKey);
+  const [searchLoading, setSearchLoading] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
   const [details, setDetails] = useState<MovieDetails | null>(null);
   const [detailsError, setDetailsError] = useState<string | null>(null);
@@ -127,29 +137,22 @@ function App() {
   useEffect(() => {
     if (view !== 'popular' || !hasTmdbKey) return;
     let active = true;
-    setLoading(true);
-    setApiError(null);
+    setPopularLoading(true);
+    setPopularError(null);
     getPopularMovies()
       .then((movies) => {
-        if (active) setCatalog(movies);
+        if (active) setPopularMovies(movies);
       })
       .catch((error: unknown) => {
-        if (active) setApiError(getErrorMessage(error));
+        if (active) setPopularError(getErrorMessage(error));
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) setPopularLoading(false);
       });
     return () => {
       active = false;
     };
-  }, [view]);
-
-  useEffect(() => {
-    if (view !== 'search' || hasTmdbKey || !activeQuery) return;
-    setCatalog(
-      demoMovies.filter((movie) => movie.title.toLocaleLowerCase().includes(activeQuery.toLocaleLowerCase())),
-    );
-  }, [activeQuery, view]);
+  }, [view, popularAttempt]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -185,7 +188,9 @@ function App() {
     };
   }, [selectedMovie]);
 
-  const movies = view === 'watchlist' ? watchlist : catalog;
+  const movies = view === 'watchlist' ? watchlist : view === 'search' ? searchResults : popularMovies;
+  const loading = view === 'popular' ? popularLoading : view === 'search' && searchLoading;
+  const apiError = view === 'popular' ? popularError : view === 'search' ? searchApiError : null;
   const isPreview = !hasTmdbKey;
   const savedIds = useMemo(() => new Set(watchlist.map((movie) => movie.id)), [watchlist]);
 
@@ -198,32 +203,44 @@ function App() {
     }
 
     setSearchError(null);
-    setApiError(null);
+    setSearchApiError(null);
     setActiveQuery(searchTerm);
     setView('search');
 
-    if (!hasTmdbKey) return;
+    if (!hasTmdbKey) {
+      setSearchResults(
+        demoMovies.filter((movie) => movie.title.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase())),
+      );
+      return;
+    }
 
     const requestId = ++searchRequestId.current;
-    setLoading(true);
+    setSearchLoading(true);
     try {
       const results = await searchMovies(searchTerm);
-      if (requestId === searchRequestId.current) setCatalog(results);
+      if (requestId === searchRequestId.current) setSearchResults(results);
     } catch (error) {
-      if (requestId === searchRequestId.current) setApiError(getErrorMessage(error));
+      if (requestId === searchRequestId.current) setSearchApiError(getErrorMessage(error));
     } finally {
-      if (requestId === searchRequestId.current) setLoading(false);
+      if (requestId === searchRequestId.current) setSearchLoading(false);
     }
   }
 
   function showPopular() {
     setSearchError(null);
-    setApiError(null);
     setActiveQuery('');
     setView('popular');
   }
 
+  // Bug 4: changing the attempt number makes the popular effect run again.
+  function retryPopular() {
+    showPopular();
+    setPopularAttempt((attempt) => attempt + 1);
+  }
+
   function updateWatchlist(movie: Movie) {
+    // Saving would overwrite the damaged data without asking.
+    if (watchlistDamaged) return;
     const next = savedIds.has(movie.id)
       ? watchlist.filter((saved) => saved.id !== movie.id)
       : [movie, ...watchlist];
@@ -246,9 +263,11 @@ function App() {
   }
 
   function resetDamagedWatchlist() {
+    if (!window.confirm('Reset your saved list? This permanently deletes the damaged data.')) return;
     try {
       window.localStorage.removeItem(WATCHLIST_KEY);
       setWatchlist([]);
+      setWatchlistDamaged(false);
       setWatchlistError(null);
       setAnnouncement('Local watchlist reset.');
     } catch (error) {
@@ -294,7 +313,7 @@ function App() {
           <div className="preview-notice" role="status">
             <span className="lamp lamp--amber" />
             <span><strong>Preview mode</strong> · These fictional sample titles are not from TMDB.</span>
-            <a href="/README.md#tmdb-key-note">Connect TMDB <Icon name="arrow" /></a>
+            <a href="https://github.com/Anna-jay950/Movie-Finder#tmdb-key-note">Connect TMDB <Icon name="arrow" /></a>
           </div>
         )}
 
@@ -365,14 +384,14 @@ function App() {
         {watchlistError && (
           <div className="inline-error" role="alert">
             <span>{watchlistError}</span>
-            <button type="button" onClick={resetDamagedWatchlist}>Reset local list</button>
+            {watchlistDamaged && <button type="button" onClick={resetDamagedWatchlist}>Reset local list</button>}
           </div>
         )}
         {apiError && (
           <div className="inline-error" role="alert">
             <span>{apiError}</span>
-            {!hasTmdbKey && <a href="/README.md#tmdb-key-note">View setup instructions</a>}
-            {hasTmdbKey && <button type="button" onClick={showPopular}>Try popular films again</button>}
+            {!hasTmdbKey && <a href="https://github.com/Anna-jay950/Movie-Finder#tmdb-key-note">View setup instructions</a>}
+            {hasTmdbKey && <button type="button" onClick={retryPopular}>Try popular films again</button>}
           </div>
         )}
 
@@ -510,7 +529,7 @@ function App() {
               {detailsLoading && <p className="detail-status">Reading the film file…</p>}
               {detailsError && <p className="detail-error" role="alert">{detailsError}</p>}
               <p className="detail-overview">
-                {details?.overview ?? selectedMovie.overview ?? 'No overview is available for this film.'}
+                {details?.overview || selectedMovie.overview || 'No overview is available for this film.'}
               </p>
               {selectedMovie.preview && <p className="sample-disclaimer">Fictional title and synopsis for interface preview only. Not TMDB data.</p>}
               <button
