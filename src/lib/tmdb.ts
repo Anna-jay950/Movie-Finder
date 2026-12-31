@@ -1,4 +1,4 @@
-import type { Movie, MovieDetails } from '../types';
+import type { Movie, MovieDetails, MoviePage } from '../types';
 
 const API_BASE = 'https://api.themoviedb.org/3';
 const IMAGE_BASE = 'https://image.tmdb.org/t/p';
@@ -42,22 +42,22 @@ async function request<T>(path: string, params: Record<string, string> = {}): Pr
   return (await response.json()) as T;
 }
 
-export async function getPopularMovies(page = 1) {
+export async function getPopularMovies(page = 1): Promise<MoviePage> {
   const response = await request<MovieResponse>('/movie/popular', {
     language: 'en-US',
     page: String(page),
   });
-  return response.results;
+  return { movies: response.results, totalPages: response.total_pages };
 }
 
-export async function searchMovies(query: string, page = 1) {
+export async function searchMovies(query: string, page = 1): Promise<MoviePage> {
   const response = await request<MovieResponse>('/search/movie', {
     query,
     include_adult: 'false',
     language: 'en-US',
     page: String(page),
   });
-  return response.results;
+  return { movies: response.results, totalPages: response.total_pages };
 }
 
 export function getMovieDetails(id: number) {

@@ -16,10 +16,8 @@
 }
 
 .brand,
-.primary-nav,
 .brand-mark,
 .brand-name,
-.nav-link,
 .preview-notice,
 .preview-notice a,
 .index-stamp,
@@ -73,45 +71,12 @@
   color: var(--amber);
 }
 
-.primary-nav {
-  align-self: stretch;
-  gap: 32px;
-}
-
-.nav-link {
-  position: relative;
-  gap: 9px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  cursor: pointer;
-  transition: color 160ms ease;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  color: var(--ink);
-}
-
-.nav-link.is-active::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  background: var(--amber);
-  content: "";
-}
-
-.nav-count,
 .tab-count {
   min-width: 20px;
   padding: 2px 5px;
   border: 1px solid var(--steel);
   color: var(--amber);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
   text-align: center;
 }
@@ -124,7 +89,7 @@
   border: 1px solid #51422b;
   background: #18150f;
   color: #d3c7b1;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .preview-notice strong {
@@ -185,7 +150,7 @@
   gap: 9px;
   margin: 0 0 16px;
   color: #b6b1a7;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.15em;
 }
@@ -245,7 +210,7 @@ p {
 
 .intro-index__caption {
   color: #a59c8b;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.35;
   letter-spacing: 0.12em;
 }
@@ -376,14 +341,14 @@ p {
 .tab-count {
   min-width: 18px;
   padding: 1px 4px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .index-meta {
   gap: 9px;
   margin: 0;
   color: #aaa59a;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.11em;
   white-space: nowrap;
@@ -421,7 +386,7 @@ p {
 .table-heading p {
   margin: 0;
   color: #aaa7a1;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .table-scroll {
@@ -442,7 +407,7 @@ thead {
 
 th {
   color: #99958d;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-align: left;
@@ -582,7 +547,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   max-height: 2.4em;
   color: #fff4dc;
   font-family: var(--display);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: 0.02em;
@@ -596,7 +561,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   top: 4px;
   left: 4px;
   color: #f6dfac;
-  font-size: 5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -612,7 +577,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .movie-title {
   overflow: hidden;
   color: #e8e4dc;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -623,7 +588,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   overflow: hidden;
   max-width: 60ch;
   color: #9b9b98;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -645,7 +610,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 
 .column-year {
   color: #aaa7a1;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -656,7 +621,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .rating-value {
   gap: 7px;
   color: #e5dfd4;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -795,7 +760,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   border: 0;
   background: none;
   color: #ffd1a2;
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -822,17 +787,17 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .footer-brand span {
   color: var(--amber);
   font-family: "DM Sans", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .site-footer p {
   margin: 0;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .footer-note {
   color: #aaa49a;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 
@@ -904,6 +869,11 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .detail-art .poster-art--4 { background: linear-gradient(160deg, #4a465a, #252733 58%, #a37455); }
 .detail-art .poster-art--5 { background: linear-gradient(145deg, #526a67, #293535 57%, #887252); }
 
+.movie-poster:not(.movie-poster--large) > .poster-art__title,
+.movie-poster:not(.movie-poster--large) > .poster-art__sample {
+  display: none;
+}
+
 .detail-art .poster-art__title {
   position: relative;
   z-index: 1;
@@ -939,7 +909,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .detail-art .poster-art__sample {
   top: 18px;
   left: 18px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .detail-art__shade {
@@ -956,7 +926,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   left: 18px;
   gap: 8px;
   color: #e6dfd0;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -977,7 +947,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .detail-kicker {
   margin-bottom: 11px;
   color: var(--amber);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -994,7 +964,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   flex-wrap: wrap;
   gap: 7px 13px;
   color: #b5b1a8;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .detail-facts > span + span {
@@ -1015,7 +985,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .detail-status,
 .detail-error {
   margin: 20px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1038,7 +1008,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 .sample-disclaimer {
   margin: 14px 0 0;
   color: #d5bd8c;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1051,7 +1021,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   border: 1px solid #78613c;
   background: #201b13;
   color: #f0ca82;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: background 160ms ease;
@@ -1059,6 +1029,37 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 
 .detail-save:hover {
   background: #302516;
+}
+
+.movie-meta {
+  display: none;
+  color: #aaa7a1;
+  font-size: 12px;
+}
+
+.load-more {
+  display: block;
+  min-height: 43px;
+  margin: 22px auto 0;
+  padding: 0 24px;
+  border: 1px solid #78613c;
+  background: #201b13;
+  color: #f0ca82;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.load-more:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.load-more-error {
+  margin: 16px 0 0;
+  color: #f0a08d;
+  font-size: 13px;
+  text-align: center;
 }
 
 .inline-error + .movie-index {
@@ -1089,10 +1090,6 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 
   .topbar {
     min-height: 70px;
-  }
-
-  .primary-nav {
-    gap: 20px;
   }
 
   .preview-notice {
@@ -1179,19 +1176,11 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
     font-size: 20px;
   }
 
-  .primary-nav {
-    gap: 15px;
-  }
-
-  .nav-link {
-    font-size: 11px;
-  }
-
   .preview-notice {
     position: relative;
     display: block;
     padding-left: 27px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .preview-notice > .lamp {
@@ -1212,7 +1201,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 
   .index-stamp {
     margin-bottom: 14px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .intro h1 {
@@ -1244,7 +1233,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   }
 
   .search-form input {
-    font-size: 12px;
+    font-size: 16px;
   }
 
   .search-submit {
@@ -1284,11 +1273,11 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   }
 
   .view-tabs button {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .index-meta {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .table-heading {
@@ -1302,7 +1291,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   .table-heading p {
     max-width: 42%;
     overflow: hidden;
-    font-size: 10px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -1312,7 +1301,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   }
 
   th {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .column-number {
@@ -1353,21 +1342,25 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   }
 
   .movie-title {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .movie-subtitle {
     max-width: 23ch;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .row-arrow {
     display: none;
   }
 
+  .movie-meta {
+    display: block;
+  }
+
   .rating-value {
     gap: 4px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .rating-lamp {
@@ -1403,7 +1396,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
   .footer-note {
     margin-left: auto;
     align-self: center;
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .detail-dialog {
@@ -1440,7 +1433,7 @@ tbody tr:hover:not(.empty-row):not(.loading-row) {
 
   .detail-overview {
     margin-top: 19px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .detail-save {

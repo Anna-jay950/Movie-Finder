@@ -18,4 +18,9 @@ export interface MovieDetails extends Movie {
   status?: string;
 }
 
+export interface MoviePage {
+  movies: Movie[];
+  totalPages: number;
+}
+
 export type View = 'popular' | 'search' | 'watchlist';
